@@ -17,4 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Validate Compose configuration
+        env:
+          POSTGRES_PASSWORD: ci-validation-only
         run: docker compose -f compose.yaml config --quiet

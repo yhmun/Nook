@@ -1,0 +1,4 @@
+yhmun.com {
+    root * /srv
+    file_server
+}

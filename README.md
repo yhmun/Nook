@@ -14,11 +14,15 @@ Nook manages services running on a personal server. The intended server OS is Am
 ## Documentation
 
 - [Amazon Linux 2023 setup](docs/ec2-setup.md)
+- [Persistent data and backups](docs/persistent-data.md)
+- [Frontend development](docs/frontend-development.md)
 
 ## Getting started
 
-1. Add services to `compose.yaml`.
-2. Add required environment variable names and safe defaults to `.env.example`. Keep secrets in a local `.env` file.
+1. Copy `.env.example` to `.env` and set a strong `POSTGRES_PASSWORD` in `.env`.
+   Keep this file private and do not commit it.
+2. Create the external volumes as described in the
+   [persistent data guide](docs/persistent-data.md).
 3. Validate the Compose configuration:
 
 ```sh

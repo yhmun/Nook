@@ -16,8 +16,8 @@ This guide covers creating a basic EC2 instance for Nook. It assumes an x86_64 A
 From a terminal with OpenSSH, connect using the private key and the instance's public DNS name or IP address:
 
 ```sh
-chmod 400 ./nook.pem
-ssh -i ./nook.pem ec2-user@<PUBLIC_DNS_OR_IP>
+chmod 400 ./ec2.pem
+ssh -i ./ec2.pem ec2-user@<PUBLIC_DNS_OR_IP>
 ```
 
 Replace the placeholder with the instance's public DNS name or IP address.
@@ -62,6 +62,16 @@ Clone the repository using an authentication method configured for the instance:
 ```sh
 git clone <REPOSITORY_URL> Nook
 cd Nook
+```
+
+Replace `<REPOSITORY_URL>` with the repository URL. Create the external volumes
+and configure the PostgreSQL password as described in the
+[persistent data guide](persistent-data.md). Create the site directory and
+deploy the frontend as described in the
+[frontend development guide](frontend-development.md). Then validate and start
+the services:
+
+```sh
 docker compose config --quiet
 docker compose up -d
 ```
